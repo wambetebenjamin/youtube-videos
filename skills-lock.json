@@ -1,0 +1,327 @@
+{
+  "skills": {
+    "add-captions": {
+      "commit": "970efd2d2f4ce2492231a31ee684c2ead883f4bc",
+      "computedHash": "057c90160d67cfd830d0a11a3b1938aa44a679efe1856074b1919020cd51c426",
+      "skillPath": "skills/add-captions/SKILL.md",
+      "source": "DojoCodingLabs/remotion-superpowers",
+      "sourceType": "github"
+    },
+    "add-music": {
+      "commit": "970efd2d2f4ce2492231a31ee684c2ead883f4bc",
+      "computedHash": "33576cfe054ac39f14df3c5a0c91bf17b6a86a7e522826606fc081901072b81b",
+      "skillPath": "skills/add-music/SKILL.md",
+      "source": "DojoCodingLabs/remotion-superpowers",
+      "sourceType": "github"
+    },
+    "add-transitions": {
+      "commit": "970efd2d2f4ce2492231a31ee684c2ead883f4bc",
+      "computedHash": "a4f150d18958d0bed92139f353278407e25f3d6460922183ff038500a3f1d82b",
+      "skillPath": "skills/add-transitions/SKILL.md",
+      "source": "DojoCodingLabs/remotion-superpowers",
+      "sourceType": "github"
+    },
+    "add-voiceover": {
+      "commit": "970efd2d2f4ce2492231a31ee684c2ead883f4bc",
+      "computedHash": "e4bb0f83cb41ccf8e13416f3dd5617dfaed5fc2c07b4dea0890bcb50698d5301",
+      "skillPath": "skills/add-voiceover/SKILL.md",
+      "source": "DojoCodingLabs/remotion-superpowers",
+      "sourceType": "github"
+    },
+    "analyze-footage": {
+      "commit": "970efd2d2f4ce2492231a31ee684c2ead883f4bc",
+      "computedHash": "e9ed0c3bfb9968449e0a7706ac473305bbb578e1e983bf96e38de560d243ff38",
+      "skillPath": "skills/analyze-footage/SKILL.md",
+      "source": "DojoCodingLabs/remotion-superpowers",
+      "sourceType": "github"
+    },
+    "audio-mixing": {
+      "commit": "981466bde5d5044d08cb5af391770bfd16f9c4e4",
+      "computedHash": "d470556b7b33f33f5ecd110e00c744b0611aef147cd00eb3d07ee25d10fa8a91",
+      "skillPath": "skills/audio-mixing/SKILL.md",
+      "source": "iamaanahmad/agents-video-editing-skills",
+      "sourceType": "github"
+    },
+    "captions-subtitles": {
+      "commit": "981466bde5d5044d08cb5af391770bfd16f9c4e4",
+      "computedHash": "b6a0930e850d2792bd1432170acb47d4a317ec23897c5b33644f69fac63f1231",
+      "skillPath": "skills/captions-subtitles/SKILL.md",
+      "source": "iamaanahmad/agents-video-editing-skills",
+      "sourceType": "github"
+    },
+    "create-short": {
+      "commit": "970efd2d2f4ce2492231a31ee684c2ead883f4bc",
+      "computedHash": "fff1351dbde24adbdf89246dc4af8e6016036970a8a06b93f997ea994923b17d",
+      "skillPath": "skills/create-short/SKILL.md",
+      "source": "DojoCodingLabs/remotion-superpowers",
+      "sourceType": "github"
+    },
+    "create-video": {
+      "commit": "970efd2d2f4ce2492231a31ee684c2ead883f4bc",
+      "computedHash": "7e4dcc10bd3469d20d57de46d51086e86b34138da508e286668d52f9f02be49a",
+      "skillPath": "skills/create-video/SKILL.md",
+      "source": "DojoCodingLabs/remotion-superpowers",
+      "sourceType": "github"
+    },
+    "ffmpeg-essentials": {
+      "commit": "981466bde5d5044d08cb5af391770bfd16f9c4e4",
+      "computedHash": "f700d5269bf4832e171f2849322b01c7f292583f0baf32054794a26e6d694098",
+      "skillPath": "skills/ffmpeg-essentials/SKILL.md",
+      "source": "iamaanahmad/agents-video-editing-skills",
+      "sourceType": "github"
+    },
+    "find-footage": {
+      "commit": "970efd2d2f4ce2492231a31ee684c2ead883f4bc",
+      "computedHash": "f36314b3178b3ae4406c5cfbecc9d3e24e97777197922ede69783394cc128790",
+      "skillPath": "skills/find-footage/SKILL.md",
+      "source": "DojoCodingLabs/remotion-superpowers",
+      "sourceType": "github"
+    },
+    "generate-clip": {
+      "commit": "970efd2d2f4ce2492231a31ee684c2ead883f4bc",
+      "computedHash": "d033d3518774cf401981f79d164eb42d8c1e338b0c836ed2af2358fd853c3a3d",
+      "skillPath": "skills/generate-clip/SKILL.md",
+      "source": "DojoCodingLabs/remotion-superpowers",
+      "sourceType": "github"
+    },
+    "generate-image": {
+      "commit": "970efd2d2f4ce2492231a31ee684c2ead883f4bc",
+      "computedHash": "ee901e857a1d7a436e4c9a9918dee7fc42a836ee187b501fda0a6d8b01b703d4",
+      "skillPath": "skills/generate-image/SKILL.md",
+      "source": "DojoCodingLabs/remotion-superpowers",
+      "sourceType": "github"
+    },
+    "moneyprinterturbo-video": {
+      "commit": "0be66770674d811ae742798444a69544a29512fb",
+      "computedHash": "a429b3b61bf35c8c03baa1e6786fecd9ae9095b0615c430b9a8dfa957dd07f9c",
+      "skillPath": "docs/skill/SKILL.md",
+      "source": "harry0703/MoneyPrinterTurbo",
+      "sourceType": "github"
+    },
+    "motion-design-craft": {
+      "commit": "981466bde5d5044d08cb5af391770bfd16f9c4e4",
+      "computedHash": "a18efcc3e4ba5602a2a7c5c6bf92d3dc519ded93a649519f23a95b032a6f6620",
+      "skillPath": "skills/motion-design-craft/SKILL.md",
+      "source": "iamaanahmad/agents-video-editing-skills",
+      "sourceType": "github"
+    },
+    "moviepy-python-video": {
+      "commit": "981466bde5d5044d08cb5af391770bfd16f9c4e4",
+      "computedHash": "cc830ce7426d364527a744be42f30cfb6034f57b6d01ef3c8556f5cbdb176d51",
+      "skillPath": "skills/moviepy-python-video/SKILL.md",
+      "source": "iamaanahmad/agents-video-editing-skills",
+      "sourceType": "github"
+    },
+    "platform-export": {
+      "commit": "981466bde5d5044d08cb5af391770bfd16f9c4e4",
+      "computedHash": "5750b97c792005c2d04b4621b5ba85c13d8312f1b85913eecd68b565af3830ba",
+      "skillPath": "skills/platform-export/SKILL.md",
+      "source": "iamaanahmad/agents-video-editing-skills",
+      "sourceType": "github"
+    },
+    "remotion-best-practices": {
+      "commit": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
+      "computedHash": "a3fa3a2e4dec900c3d77face87276c75888da901cf65f4c3ce5581ce7880f521",
+      "skillPath": "skills/remotion-best-practices/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-captions": {
+      "commit": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
+      "computedHash": "b0270878c592f069a7aa1b1a14f7479307a736840475de99ed03648c9800efca",
+      "skillPath": "skills/remotion-captions/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-create": {
+      "commit": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
+      "computedHash": "56c2b59c524e14be3bb0ab188dc23563907064cd1e51bdec6f014764abfe2e6f",
+      "skillPath": "skills/remotion-create/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-docs": {
+      "commit": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
+      "computedHash": "63810291ce38e4caef87069419752affca4b71c94624e9075a0c1c438a53f580",
+      "skillPath": "skills/remotion-docs/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-elements": {
+      "commit": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
+      "computedHash": "d128d27c75edb55d4977cf0873a578a3bb216a8b45d1e9c76322b931a1e864c6",
+      "skillPath": "skills/remotion-elements/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-interactivity": {
+      "commit": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
+      "computedHash": "b939d11f80513eefa3a1a89b2edc1beb63393191cc532af580fe9220f0b6f762",
+      "skillPath": "skills/remotion-interactivity/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-license": {
+      "commit": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
+      "computedHash": "5d3a19b97bd660a9385e73449a8c299da29b04d7e586fffcc79d674cc2739b68",
+      "skillPath": "skills/remotion-license/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-maps": {
+      "commit": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
+      "computedHash": "bcb653aec4ce88a78be94718d5234aeec95abfde4b1a652a4b88b1bc55ce2915",
+      "skillPath": "skills/remotion-maps/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-markup": {
+      "commit": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
+      "computedHash": "d5dd87088812ca411ca3f081358bb3462ea999a7fc356ebefacfa2620b2e450e",
+      "skillPath": "skills/remotion-markup/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-motion-graphics": {
+      "commit": "1dcbe5e3fc6cf970bd10d3cc05f0a8a5d19d0383",
+      "computedHash": "c7799765a90eb5cb3e75b6568e8692863ef2b601625cd13058c901d04a694b4e",
+      "skillPath": "remotion-motion-graphics/SKILL.md",
+      "source": "haidrrrry/claude-remotion-skill",
+      "sourceType": "github"
+    },
+    "remotion-multimedia": {
+      "commit": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
+      "computedHash": "ec31ec0e8abc753ad4970e7cb02a0902c97604d63654ad1aec198cf38145e78c",
+      "skillPath": "skills/remotion-multimedia/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-production": {
+      "commit": "970efd2d2f4ce2492231a31ee684c2ead883f4bc",
+      "computedHash": "197e9471781c87e8d303956820f413252f1805514715bfc39122a8a553719222",
+      "skillPath": "skills/remotion-production/SKILL.md",
+      "source": "DojoCodingLabs/remotion-superpowers",
+      "sourceType": "github"
+    },
+    "remotion-programmatic-video": {
+      "commit": "981466bde5d5044d08cb5af391770bfd16f9c4e4",
+      "computedHash": "4932db0c9f3c29d78f803b41f87499a7cfeb8e17be71f4532a37631d3bf3b1e0",
+      "skillPath": "skills/remotion-programmatic-video/SKILL.md",
+      "source": "iamaanahmad/agents-video-editing-skills",
+      "sourceType": "github"
+    },
+    "remotion-render": {
+      "commit": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
+      "computedHash": "de172a6218f6361927f19ad200fc5a58c3a9a60429b4bcf891d7f608dd8d5247",
+      "skillPath": "skills/remotion-render/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-saas": {
+      "commit": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
+      "computedHash": "ce21a1372a75a85aa5283e163b6b080c204a091522dd9e284675d40656960692",
+      "skillPath": "skills/remotion-saas/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-studio": {
+      "commit": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
+      "computedHash": "10de2ae3b62ebe39c78f9afed012b1829baeba2982522f359f705c2e0de14b5b",
+      "skillPath": "skills/remotion-studio/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-upgrade": {
+      "commit": "10b5cd071dbddba63e0cf14f651a0dea529eae53",
+      "computedHash": "66fa41fe8d56f3ebf5bd0edc5933e87f73df19d09d12d063bd35193bc4336fa7",
+      "skillPath": "skills/remotion-upgrade/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "review-video": {
+      "commit": "970efd2d2f4ce2492231a31ee684c2ead883f4bc",
+      "computedHash": "ad398b4359d42f227c01bf52d5b58db6aeb7d52acbe0aad124ddfb7178f5eaf4",
+      "skillPath": "skills/review-video/SKILL.md",
+      "source": "DojoCodingLabs/remotion-superpowers",
+      "sourceType": "github"
+    },
+    "screen-recording-demos": {
+      "commit": "981466bde5d5044d08cb5af391770bfd16f9c4e4",
+      "computedHash": "3163cc49e91085035dbda87b340c7fdd452fa57efa7ab53f85742446d594ddf2",
+      "skillPath": "skills/screen-recording-demos/SKILL.md",
+      "source": "iamaanahmad/agents-video-editing-skills",
+      "sourceType": "github"
+    },
+    "setup": {
+      "commit": "970efd2d2f4ce2492231a31ee684c2ead883f4bc",
+      "computedHash": "5c0c552001b9a5b079e19a3d2330041c6d579b0d22bc75a708377874c0b4b596",
+      "skillPath": "skills/setup/SKILL.md",
+      "source": "DojoCodingLabs/remotion-superpowers",
+      "sourceType": "github"
+    },
+    "setup-guide": {
+      "commit": "970efd2d2f4ce2492231a31ee684c2ead883f4bc",
+      "computedHash": "08f500267c625cf9daf641060a6838e65c7c8c3e59a07da1b2ef5a537fe3c35c",
+      "skillPath": "skills/setup-guide/SKILL.md",
+      "source": "DojoCodingLabs/remotion-superpowers",
+      "sourceType": "github"
+    },
+    "thumbnails": {
+      "commit": "981466bde5d5044d08cb5af391770bfd16f9c4e4",
+      "computedHash": "17e3bd0c8e892e4c2e7226cd77ccd35bb0f8d90b04a36adac4f0df544f7b3371",
+      "skillPath": "skills/thumbnails/SKILL.md",
+      "source": "iamaanahmad/agents-video-editing-skills",
+      "sourceType": "github"
+    },
+    "transcribe": {
+      "commit": "970efd2d2f4ce2492231a31ee684c2ead883f4bc",
+      "computedHash": "8bbcc6d3fb955136b4aeba09ad079797a27e2e3adfa3c343bfd7dab3421a8242",
+      "skillPath": "skills/transcribe/SKILL.md",
+      "source": "DojoCodingLabs/remotion-superpowers",
+      "sourceType": "github"
+    },
+    "vertical-shorts": {
+      "commit": "981466bde5d5044d08cb5af391770bfd16f9c4e4",
+      "computedHash": "9f518e9cd76ac4faf069a0ac500dd4582ce91fa2ac2975c60847463a638b8638",
+      "skillPath": "skills/vertical-shorts/SKILL.md",
+      "source": "iamaanahmad/agents-video-editing-skills",
+      "sourceType": "github"
+    },
+    "video-editing-router": {
+      "commit": "981466bde5d5044d08cb5af391770bfd16f9c4e4",
+      "computedHash": "7ca438cb22b603ec092224bcdb8565e3b12c6d58182a082b0fa8e1f2d6a594ec",
+      "skillPath": "skills/video-editing-router/SKILL.md",
+      "source": "iamaanahmad/agents-video-editing-skills",
+      "sourceType": "github"
+    },
+    "video-planning": {
+      "commit": "981466bde5d5044d08cb5af391770bfd16f9c4e4",
+      "computedHash": "0fe9ffd54e53b0c36de841d96797f254b1053d801c831c2e55d6d7c4979927f9",
+      "skillPath": "skills/video-planning/SKILL.md",
+      "source": "iamaanahmad/agents-video-editing-skills",
+      "sourceType": "github"
+    },
+    "video-qa": {
+      "commit": "981466bde5d5044d08cb5af391770bfd16f9c4e4",
+      "computedHash": "9b0be8c70fcfe9030c8892a2f5cab561deae781273a89fbcf804a7d05490c761",
+      "skillPath": "skills/video-qa/SKILL.md",
+      "source": "iamaanahmad/agents-video-editing-skills",
+      "sourceType": "github"
+    },
+    "voiceover-tts": {
+      "commit": "981466bde5d5044d08cb5af391770bfd16f9c4e4",
+      "computedHash": "433a0e5eb26911a300080ce3fcb91f1012eb8748054aba0b4a543aa5f7a91e11",
+      "skillPath": "skills/voiceover-tts/SKILL.md",
+      "source": "iamaanahmad/agents-video-editing-skills",
+      "sourceType": "github"
+    },
+    "zobvia": {
+      "commit": "ce77b501c4f28028c43d21b4e7f6af18ac48244d",
+      "computedHash": "0cad43746e0a4e2bcce087e0a73d7a0bad5c89b11d8a4e5f43bfbc12cc7262e5",
+      "skillPath": "SKILL.md",
+      "source": "zobaerio/zobvia",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
