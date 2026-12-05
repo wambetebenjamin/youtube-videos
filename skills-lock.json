@@ -35,6 +35,13 @@
       "source": "DojoCodingLabs/remotion-superpowers",
       "sourceType": "github"
     },
+    "animation-basics": {
+      "commit": "4836b74bfb745d8ea73cbf55ae2378d1f62b910f",
+      "computedHash": "c8b99eb9fc01a8d2064824b5a53591d1b98459b914ec7be57957936e7adcf735",
+      "skillPath": "animation-basics/SKILL.md",
+      "source": "VideoZero/skills",
+      "sourceType": "github"
+    },
     "audio-mixing": {
       "commit": "981466bde5d5044d08cb5af391770bfd16f9c4e4",
       "computedHash": "d470556b7b33f33f5ecd110e00c744b0611aef147cd00eb3d07ee25d10fa8a91",
@@ -91,6 +98,20 @@
       "source": "DojoCodingLabs/remotion-superpowers",
       "sourceType": "github"
     },
+    "kinetic-typography": {
+      "commit": "2b79c81230c6647a344844f9ed53b6fa07f3f1f9",
+      "computedHash": "7f5a42a68017f67a8dc140ecf676820319cd22b98b909f9e8b615448baf19d8c",
+      "skillPath": "skills/kinetic-typography/SKILL.md",
+      "source": "iart-ai/kinetic-typography-skills",
+      "sourceType": "github"
+    },
+    "manim-skill": {
+      "commit": "a0048d9e265499038f34a9aa58ff16d306b5034c",
+      "computedHash": "1b23caea40ec426955e7195ab917ff013e8d51a968045cd5490f547dfee6263f",
+      "skillPath": "skills/manim-skill/SKILL.md",
+      "source": "Yusuke710/manim-skill",
+      "sourceType": "github"
+    },
     "moneyprinterturbo-video": {
       "commit": "0be66770674d811ae742798444a69544a29512fb",
       "computedHash": "a429b3b61bf35c8c03baa1e6786fecd9ae9095b0615c430b9a8dfa957dd07f9c",
@@ -98,11 +119,32 @@
       "source": "harry0703/MoneyPrinterTurbo",
       "sourceType": "github"
     },
+    "motion-canvas": {
+      "commit": "4836b74bfb745d8ea73cbf55ae2378d1f62b910f",
+      "computedHash": "12238973a115645686bd0354625ab39aaf277749a3ae330d7837e438a09d86bf",
+      "skillPath": "motion-canvas/SKILL.md",
+      "source": "VideoZero/skills",
+      "sourceType": "github"
+    },
+    "motion-canvas-agent": {
+      "commit": "4836b74bfb745d8ea73cbf55ae2378d1f62b910f",
+      "computedHash": "0679c6ad159dd07c2a8b769e58774e162a0ec449b9eb5b1de9f65e7ce792eace",
+      "skillPath": "motion-canvas-agent/SKILL.md",
+      "source": "VideoZero/skills",
+      "sourceType": "github"
+    },
     "motion-design-craft": {
       "commit": "981466bde5d5044d08cb5af391770bfd16f9c4e4",
       "computedHash": "a18efcc3e4ba5602a2a7c5c6bf92d3dc519ded93a649519f23a95b032a6f6620",
       "skillPath": "skills/motion-design-craft/SKILL.md",
       "source": "iamaanahmad/agents-video-editing-skills",
+      "sourceType": "github"
+    },
+    "motion-video": {
+      "commit": "a73702b893a3a5462804b5b844c6080e76f69275",
+      "computedHash": "ce544b661777c19c02ec0022d8b6abc909887cbe2ce400ffd78f87304a8493ff",
+      "skillPath": "skills/motion-video/SKILL.md",
+      "source": "bestagentkits/motion-video-skill",
       "sourceType": "github"
     },
     "moviepy-python-video": {
@@ -222,6 +264,13 @@
       "computedHash": "ce21a1372a75a85aa5283e163b6b080c204a091522dd9e284675d40656960692",
       "skillPath": "skills/remotion-saas/SKILL.md",
       "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-shorts-skill": {
+      "commit": "6a09634c4f81cd011568543fac5960083714bfee",
+      "computedHash": "58c506fd74c57d117650317780efd29375b70dc444df833baa4900d734520393",
+      "skillPath": "skills/remotion-shorts-skill/SKILL.md",
+      "source": "social-media-skills/remotion-shorts-skill",
       "sourceType": "github"
     },
     "remotion-studio": {
