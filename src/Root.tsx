@@ -27,6 +27,7 @@ import {
   defaultWisdomProps,
   defaultMotivationProps,
 } from "./compositions/SocialReel";
+import { Psalm23Motion, defaultPsalm23MotionProps } from "./compositions/Psalm23Motion";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -95,6 +96,16 @@ export const RemotionRoot: React.FC = () => {
         height={1080}
         schema={peaceBeStillSchema}
         defaultProps={defaultPeaceBeStillProps}
+      />
+      <Composition
+        id="Psalm23Motion"
+        component={Psalm23Motion}
+        durationInFrames={1260}
+        fps={30}
+        width={1920}
+        height={1080}
+        schema={psalm23MotionSchema}
+        defaultProps={defaultPsalm23MotionProps}
       />
     </>
   );
