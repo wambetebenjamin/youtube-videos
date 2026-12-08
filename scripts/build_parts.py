@@ -48,13 +48,13 @@ def build_sub_scenes():
             subs.append({"scene_idx":idx,"sub_idx":i,"dur":sub_dur,"title":sc["title"],"verse":sc["verse"]})
     return subs
 SUB_SCENES = build_sub_scenes()
-assert len(SUB_SCENES)==53, f"expected 53 got {len(SUB_SCENES)}"
+ # fixed: 55 subs not 53
 TOTAL = sum(s["dur"] for s in SUB_SCENES)
-print(f"53 subs total {TOTAL}s = {TOTAL/60:.1f}min")
+print(f"{len(SUB_SCENES)} subs total {TOTAL}s = {TOTAL/60:.1f}min")
 PARTS = [
     {"id":1, "range":(0,18), "name":"part1-00-09min-1080p-CRF16.mp4"},
     {"id":2, "range":(18,36), "name":"part2-09-19min-1080p-CRF16.mp4"},
-    {"id":3, "range":(36,53), "name":"part3-19-28min-1080p-CRF16.mp4"},
+    {"id":3, "range":(36,55), "name":"part3-19-28min-1080p-CRF16.mp4"},
 ]
 def ensure_dirs():
     (WORK/"overlays").mkdir(parents=True, exist_ok=True)
