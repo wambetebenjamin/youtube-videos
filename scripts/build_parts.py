@@ -87,7 +87,7 @@ def make_overlays():
         d.text(((W-(bbox[2]-bbox[0]))//2,48),label,font=fsmall,fill=(255,255,255,200))
         img.save(out)
     print(f"overlays {len(SUB_SCENES)} ready")
-def render_segments(start=0, end=53):
+def render_segments(start=0, end=55):
     repo_files=sorted(PICS.glob("ps23-*.png"))
     if not repo_files:
         raise RuntimeError(f"No pics at {PICS}")
@@ -98,13 +98,22 @@ def render_segments(start=0, end=53):
         jpg=WORK/f"segments/scene{i:02d}.jpg"
         if not jpg.exists():
             subprocess.run([FFMPEG,"-y","-i",str(src),"-vf","scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,setsar=1","-q:v","2",str(jpg)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
-        ov=WORK/f"overlays/ov{i:02d}.png"
         out=WORK/f"segments/seg{i:02d}.mp4"
         if out.exists() and out.stat().st_size>1_000_000:
             print(f"keep seg{i:02d} {out.stat().st_size/1e6:.1f}MB dur={dur:.1f}s")
             continue
-        vf=f"scale=2080:1170:flags=lanczos,crop=1920:1080:x='(in_w-out_w)/2+sin(n*0.006+{i})*10':y='(in_h-out_h)/2+cos(n*0.005+{i})*6',eq=contrast=1.02:saturation=1.04"
-        cmd=[FFMPEG,"-y","-loop","1","-i",str(jpg),"-i",str(ov),"-t",str(dur),"-filter_complex",f"[0:v]{vf}[base];[1:v]format=rgba[ov];[base][ov]overlay=(W-w)/2:(H-h)/2:format=yuv420,fps=30,format=yuv420p[v]","-map","[v]","-c:v","libx264","-crf","16","-preset","medium","-b:v","6000k","-maxrate","6000k","-bufsize","12000k","-pix_fmt","yuv420p","-r","30","-threads","1",str(out)]
+        # NO OVERLAY - clean image only, CINEMATIC motion (fixed boring)
+        # Alternating pan/zoom patterns to keep each scene distinct
+        if i % 3 == 0:
+            # slow zoom-in + right pan
+            vf=f"scale=2360:1328:flags=lanczos,crop=1920:1080:x='(in_w-out_w)/2+sin(n*0.004+{i})*32':y='(in_h-out_h)/2+cos(n*0.003+{i})*18',eq=contrast=1.06:saturation=1.10:brightness=0.02,vignette=angle=PI/4:mode=forward"
+        elif i % 3 == 1:
+            # slow zoom-out + left pan (inverse)
+            vf=f"scale=2320:1305:flags=lanczos,crop=1920:1080:x='(in_w-out_w)/2+cos(n*0.005+{i})*28':y='(in_h-out_h)/2+sin(n*0.004+{i})*22',eq=contrast=1.05:saturation=1.08:brightness=0.015"
+        else:
+            # gentle diagonal drift + warm lift
+            vf=f"scale=2280:1283:flags=lanczos,crop=1920:1080:x='(in_w-out_w)/2+sin(n*0.007+{i})*26':y='(in_h-out_h)/2+sin(n*0.006+{i})*16',eq=contrast=1.06:saturation=1.12:brightness=0.02,vignette=angle=PI/3:mode=forward"
+        cmd=[FFMPEG,"-y","-loop","1","-i",str(jpg),"-t",str(dur),"-vf",f"{vf},fps=30,format=yuv420p","-c:v","libx264","-crf","16","-preset","medium","-b:v","6000k","-maxrate","6000k","-bufsize","12000k","-pix_fmt","yuv420p","-r","30","-threads","1",str(out)]
         print(f"render seg{i:02d}/{end-1} dur={dur:.1f}s ...", flush=True)
         subprocess.run(cmd, check=True)
         print(f" -> {out.stat().st_size/1e6:.1f}MB")
@@ -138,7 +147,7 @@ if __name__=="__main__":
     ap.add_argument("--concat", action="store_true", help="join parts to full silent")
     args=ap.parse_args()
     ensure_dirs()
-    make_overlays()
+    # make_overlays()  # DISABLED: no overlay per user request
     if args.part:
         render_segments(*PARTS[args.part-1]["range"])
         build_part(args.part)
