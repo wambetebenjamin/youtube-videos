@@ -104,7 +104,7 @@ def render_segments(start=0, end=53):
             print(f"keep seg{i:02d} {out.stat().st_size/1e6:.1f}MB dur={dur:.1f}s")
             continue
         vf=f"scale=2080:1170:flags=lanczos,crop=1920:1080:x='(in_w-out_w)/2+sin(n*0.006+{i})*10':y='(in_h-out_h)/2+cos(n*0.005+{i})*6',eq=contrast=1.02:saturation=1.04"
-        cmd=[FFMPEG,"-y","-loop","1","-i",str(jpg),"-i",str(ov),"-t",str(dur),"-filter_complex",f"[0:v]{vf}[base];[1:v]format=rgba[ov];[base][ov]overlay=(W-w)/2:(H-h)/2:format=yuv420,fps=30,format=yuv420p[v]","-map","[v]","-c:v","libx264","-crf","16","-preset","ultrafast","-b:v","6000k","-maxrate","6000k","-bufsize","12000k","-pix_fmt","yuv420p","-r","30",str(out)]
+        cmd=[FFMPEG,"-y","-loop","1","-i",str(jpg),"-i",str(ov),"-t",str(dur),"-filter_complex",f"[0:v]{vf}[base];[1:v]format=rgba[ov];[base][ov]overlay=(W-w)/2:(H-h)/2:format=yuv420,fps=30,format=yuv420p[v]","-map","[v]","-c:v","libx264","-crf","16","-preset","medium","-b:v","6000k","-maxrate","6000k","-bufsize","12000k","-pix_fmt","yuv420p","-r","30","-threads","1",str(out)]
         print(f"render seg{i:02d}/{end-1} dur={dur:.1f}s ...", flush=True)
         subprocess.run(cmd, check=True)
         print(f" -> {out.stat().st_size/1e6:.1f}MB")
