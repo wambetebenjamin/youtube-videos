@@ -54,7 +54,13 @@ This file documents real failures encountered during runs and the required fixes
 - **Symptom:** `torch_dtype is deprecated ... Use dtype instead` and AutoencoderKL float32 warnings.
 - **Fix:** use `dtype=torch.float16` / `torch.bfloat16` as appropriate in `from_pretrained()`; keep warnings non-fatal but clean up code.
 
-## 7) General notebook robustness rules
+## 7) ffmpeg muxing: silent audio when multiple inputs have audio streams
+- **Symptom:** Master video plays but has no sound. `ffprobe` shows an AAC audio stream but `volumedetect` reports `mean_volume: -91 dB` (silence).
+- **Cause:** Sync command used `-i raw_video.mp4 -i narration.wav` without `-map`. ffmpeg default stream selection picked the "best" audio (the silent 48kHz stereo anullsrc track baked into the raw clip) over the real narration (24kHz mono wav).
+- **Fix (required):** Always set explicit stream mapping when muxing: `-map 0:v:0 -map 1:a:0`. Never rely on ffmpeg default audio selection when inputs contain multiple audio streams.
+- **Checkpoint note:** If broken synced clips were already written, delete `02_assets/clips_synced/*`, `02_assets/chapters/*`, and `03_output/*` then re-run sync+stitch.
+
+## 8) General notebook robustness rules
 - Every pip install must be followed by an import verification for critical packages; fail loudly if missing.
 - Never use `-q` as the only install attempt without a retry/verification path.
 - Checkpoint-skip every generated artifact (wav/png/mp4/chapter/master) by filename + minimum size.
