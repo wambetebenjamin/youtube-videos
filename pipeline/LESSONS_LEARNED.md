@@ -41,14 +41,18 @@ This file documents real failures encountered during runs and the required fixes
   - For Wan2.1 I2V: catch load errors (gated/resource/OOM) and fall back to static clips generated from keyframes via ffmpeg so the pipeline still completes.
   - Log clearly which model/path was used.
 
-## 5) SDXL/CLIP prompt truncation (77 tokens)
-- **Symptom:** `The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ...` (scene-specific details at the end get cut).
-- **Cause:** Prompt was built as `style_lock + character_lock + scene visual` -> too long; the scene action is at the tail and gets truncated.
-- **Fix (required):**
-  - Build image prompt as: **scene visual/action first** + compact character anchor + compact style anchor.
-  - Hard-trim to a safe length (or ~60-70 words) while preserving the scene-specific action.
-  - Keep the full verbose prompt in manifest for reference, but pass a compact prompt to SDXL/FLUX.
-  - For FLUX (T5 encoder) longer prompts are fine, but still keep reasonable.
+## 5) SDXL/CLIP prompt truncation (77 tokens) — MUST be anchor-first AND hard-capped
+- **Symptom:** `Token indices sequence length is longer than the specified maximum sequence length for this model (104 > 77). Running this sequence through the model will result in indexing errors` / `The following part of your input was truncated because CLIP can only handle sequences up to 77 tokens: ...`
+- **Impact:** The truncated tail is dropped. If style/character anchors are at the tail, character/style consistency is lost (Leo looks different across scenes). Images still generate, but quality/consistency degrades.
+- **Cause:** Prompt too long in CLIP tokens (77 tokens ~= ~50-60 words; 70 words is STILL too many). Also putting anchor last means the anchor gets cut.
+- **Fix (required, verified):**
+  - **Anchor FIRST, scene detail SECOND** (so truncation never drops character/style lock).
+  - **Hard-cap to 55 words max** for SDXL (do NOT use 70 — 70 words overflowed to 104 tokens in production). Default `max_words=55`.
+  - **Always compact for SDXL**, even if the original prompt is "short" (word count is not token count).
+  - Strip redundant style phrases from the scene text before composing to save budget.
+  - Keep the full verbose prompt in manifest for reference only; pass compact prompt to SDXL.
+  - For FLUX (T5 encoder) longer prompts are fine, but keep reasonable (e.g. <=1800 chars).
+- **Reference implementation:** `compact_prompt(scene, max_words=55)` builds: `Pixar 3D cinematic, warm golden-hour coastal village, 8k, no text. Leo: young man, curly brown hair, cream linen shirt.` + scene-specific words (budget-capped).
 
 ## 6) diffusers deprecation / dtype warnings
 - **Symptom:** `torch_dtype is deprecated ... Use dtype instead` and AutoencoderKL float32 warnings.
@@ -68,3 +72,16 @@ This file documents real failures encountered during runs and the required fixes
 - Print clear stage banners and per-item progress (`[TTS] scene_001 - 78 words`, `[SDXL 5/48] ...`).
 - Keep total notebook+manifest payload small (<2MB) when committing to git.
 - Document the exact model IDs, voice IDs, and fallback behavior in the notebook header.
+
+## 9) Harmless/noisy warnings (do not treat as failures)
+- **`W: Skipping acquire of configured file 'main/source/Sources' ... misspelt?`** (apt) — Kaggle/Ubuntu repo metadata warning. No effect.
+- **`/sbin/ldconfig.real: ... is not a symbolic link`** — NVIDIA/TBB libs notice after apt install. No effect.
+- **`pip dependency resolver ... gradio requires huggingface-hub... / pillow...`** — conflict with preinstalled Gradio on Kaggle image. Cosmetic; we don't use Gradio. The required packages (diffusers/transformers/torch/edge-tts) are installed. To reduce noise in future: pin `huggingface_hub>=0.25.0,<1.0` and `pillow>=10.0.0,<13` when Gradio is present, or ignore.
+- **`I0000 ... cudart_stub.cc: Could not find cuda drivers on your machine, GPU will not be used.`** (absl/stderr before init) — noisy absl import-time message in some Kaggle environments; does NOT mean PyTorch CUDA is unavailable. Verify with `torch.cuda.is_available()` (Cell 1 already does this). If torch sees the GPU, ignore this line.
+- **`No rclone (local-only).`** — means `RCLONE_CONF` secret was not provided, so Drive auto-sync is disabled. The `rclone` binary may still be installed. No effect on render; download the master manually.
+
+## 10) Model selection / quality expectations (no-token Kaggle run)
+- Without `HF_TOKEN`, FLUX.1-dev is unavailable and FLUX.1-schnell is gated (401) -> notebook falls back to `stabilityai/stable-diffusion-xl-base-1.0` (open). This is expected and safe.
+- Real motion on T4: use `Wan-AI/Wan2.1-I2V-1.3B-480P-Diffusers` (fits 16GB with CPU offload). `Wan2.1-I2V-14B-720P` OOMs on 16GB T4.
+- If Wan load fails, fall back to Ken Burns from keyframe (still animated feel) rather than a dead run.
+- Master quality target for "huge/high quality": 1080p H.264, CRF 16-18, preset slow, AAC 320k, 48kHz stereo.
