@@ -29,16 +29,18 @@ This file documents real failures encountered during runs and the required fixes
   - Last resort: write a short silence WAV so the pipeline can continue (do not crash the whole run).
   - Keep checkpoint skip (`scene_XXX.wav` exists and > 1KB).
 
-## 4) Gated Hugging Face models (FLUX.1-dev / FLUX.1-schnell / Wan2.1)
-- **Symptom:** `401 Client Error ... GatedRepoError ... Access to model ... is restricted. You must have access to it and be authenticated.`
-- **Impact:** "No-token" notebook fails even when using FLUX.1-schnell (it is also gated).
+## 4) Gated Hugging Face models (FLUX.1-dev / FLUX.1-schnell / Wan2.1) — ALL may be gated
+- **Symptom:** `401 Client Error ... GatedRepoError ... Access to model ... is restricted...` OR `Repository Not Found for url: https://huggingface.co/api/models/<id> ... Invalid username or password.` (HF sometimes returns "Repository Not Found" / 401 for gated repos when unauthenticated).
+- **Impact:** "No-token" notebook cannot download FLUX.1-dev, FLUX.1-schnell, OR Wan2.1 I2V. Keyframes fall back to SDXL (ok). Wan falls back to static/Ken Burns (no real AI character motion).
 - **Fix (required):**
-  - Do not assume FLUX.1-schnell is ungated.
+  - Do not assume FLUX.1-schnell or Wan2.1 are ungated.
+  - In Cell 1: read HF_TOKEN from env AND Kaggle secrets (try `HF_TOKEN`, `HUGGINGFACE_TOKEN`, `HUGGING_FACE_HUB_TOKEN`); if present, `os.environ[...] = token` and `huggingface_hub.login(token=..., add_to_git_credential=False)`. Print clear status.
+  - Pass `token=HF_TOKEN` to `from_pretrained(...)` for gated models (and handle old `use_auth_token` signature).
   - Auto-select image model:
     1. If HF_TOKEN present -> try `black-forest-labs/FLUX.1-dev` (best quality).
     2. Else try FLUX.1-schnell (may work if env is authenticated).
     3. On gated/auth error -> fall back to **open ungated** model: `stabilityai/stable-diffusion-xl-base-1.0` via `StableDiffusionXLPipeline` (SDXL). This must work without token.
-  - For Wan2.1 I2V: catch load errors (gated/resource/OOM) and fall back to static clips generated from keyframes via ffmpeg so the pipeline still completes.
+  - For Wan2.1 I2V: catch gated/401/OOM and fall back to static clips (or Ken Burns in assembly) so the pipeline still completes. Print actionable message: "accept model license on HF (free) + add HF_TOKEN Kaggle secret + re-run".
   - Log clearly which model/path was used.
 
 ## 5) SDXL/CLIP prompt truncation (77 tokens) — MUST be anchor-first AND hard-capped
