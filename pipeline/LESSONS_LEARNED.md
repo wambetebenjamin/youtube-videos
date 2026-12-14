@@ -84,6 +84,8 @@ This file documents real failures encountered during runs and the required fixes
 
 ## 10) Model selection / quality expectations (no-token Kaggle run)
 - Without `HF_TOKEN`, FLUX.1-dev is unavailable and FLUX.1-schnell is gated (401) -> notebook falls back to `stabilityai/stable-diffusion-xl-base-1.0` (open). This is expected and safe.
-- Real motion on T4: use `Wan-AI/Wan2.1-I2V-1.3B-480P-Diffusers` (fits 16GB with CPU offload). `Wan2.1-I2V-14B-720P` OOMs on 16GB T4.
+- **Wan 2.1 I2V models are gated on Hugging Face** (401 / "Repository Not Found" unauthenticated). Do NOT rely on them for a no-token run.
+- **Preferred no-token I2V model (2026-05): `Wan-AI/Wan2.2-TI2V-5B-Diffusers`** (Wan 2.2 TI2V 5B, Apache-2.0, open/not gated). Use `WanImageToVideoPipeline` + `AutoencoderKLWan` (VAE float32) from diffusers. T4-safe settings: 832x480, 81 frames, ~30 steps, `enable_model_cpu_offload()` + `vae.enable_tiling()` + `vae.enable_slicing()`; expect it to be tight/slow on 16GB and OOM-risky at higher res/frame counts.
+- `Wan2.2-I2V-A14B` / 14B models OOM on 16GB T4 (same class of failure as Wan2.1 14B). A100 80GB only.
 - If Wan load fails, fall back to Ken Burns from keyframe (still animated feel) rather than a dead run.
 - Master quality target for "huge/high quality": 1080p H.264, CRF 16-18, preset slow, AAC 320k, 48kHz stereo.
