@@ -1,0 +1,9 @@
+[submodule "tools/blender-skills"]
+	path = tools/blender-skills
+	url = https://github.com/arjun988/blender-skills.git
+[submodule "tools/earshot"]
+	path = tools/earshot
+	url = https://github.com/Leonxlnx/earshot.git
+[submodule "tools/lemo-opuscar"]
+	path = tools/lemo-opuscar
+	url = https://github.com/lemomo-ai/lemo-opuscar.git
