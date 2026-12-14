@@ -85,7 +85,10 @@ This file documents real failures encountered during runs and the required fixes
 ## 10) Model selection / quality expectations (no-token Kaggle run)
 - Without `HF_TOKEN`, FLUX.1-dev is unavailable and FLUX.1-schnell is gated (401) -> notebook falls back to `stabilityai/stable-diffusion-xl-base-1.0` (open). This is expected and safe.
 - **Wan 2.1 I2V models are gated on Hugging Face** (401 / "Repository Not Found" unauthenticated). Do NOT rely on them for a no-token run.
-- **Preferred no-token I2V model (2026-05): `Wan-AI/Wan2.2-TI2V-5B-Diffusers`** (Wan 2.2 TI2V 5B, Apache-2.0, open/not gated). Use `WanImageToVideoPipeline` + `AutoencoderKLWan` (VAE float32) from diffusers. T4-safe settings: 832x480, 81 frames, ~30 steps, `enable_model_cpu_offload()` + `vae.enable_tiling()` + `vae.enable_slicing()`; expect it to be tight/slow on 16GB and OOM-risky at higher res/frame counts.
-- `Wan2.2-I2V-A14B` / 14B models OOM on 16GB T4 (same class of failure as Wan2.1 14B). A100 80GB only.
+- **Wan2.2 TI2V 5B (`Wan-AI/Wan2.2-TI2V-5B-Diffusers`, Apache-2.0, open/not gated) downloads/loads on Kaggle but OOMs on T4 16GB during inference** (observed: 6GB alloc failure at 0/30 steps, 832x480/81 frames, model_cpu_offload; GPU already 13.8GB used). After first OOM, memory is poisoned unless explicitly flushed. 5B is realistically a 24GB+ GPU model.
+- **Real AI motion on T4 16GB (practical):** `Wan-AI/Wan2.1-I2V-1.3B-480P-Diffusers` (1.3B, fits with CPU offload) — BUT it is gated; requires a FREE Hugging Face account + model license acceptance + `HF_TOKEN` Kaggle secret. This is the best T4 path.
+- **Real AI motion on A100/L4 24GB+:** Wan2.2 TI2V 5B works with offload (use 640x384/41 frames/20 steps on 16-24GB, 832x480/81 frames on 40GB+).
+- `Wan2.2-I2V-A14B` / 14B models OOM on 16GB T4. A100 80GB only.
+- On OOM during clip generation: catch, `del out; gc.collect(); torch.cuda.empty_cache()`, disable Wan for remaining clips, fall back to static/Ken Burns. Do NOT keep retrying Wan after OOM (memory remains fragmented/full).
 - If Wan load fails, fall back to Ken Burns from keyframe (still animated feel) rather than a dead run.
 - Master quality target for "huge/high quality": 1080p H.264, CRF 16-18, preset slow, AAC 320k, 48kHz stereo.
