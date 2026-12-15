@@ -49,7 +49,7 @@ This file documents real failures encountered during runs and the required fixes
 - **Cause:** Prompt too long in CLIP tokens (77 tokens ~= ~50-60 words; 70 words is STILL too many). Also putting anchor last means the anchor gets cut.
 - **Fix (required, verified):**
   - **Anchor FIRST, scene detail SECOND** (so truncation never drops character/style lock).
-  - **Hard-cap to 55 words max** for SDXL (do NOT use 70 — 70 words overflowed to 104 tokens in production). Default `max_words=55`.
+  - **Hard-cap to 45 words max** for SDXL (70 overflowed to 104 tokens; 55 still overflowed to 88 in production because CLIP tokenization != word count). Default `max_words=45`.
   - **Always compact for SDXL**, even if the original prompt is "short" (word count is not token count).
   - Strip redundant style phrases from the scene text before composing to save budget.
   - Keep the full verbose prompt in manifest for reference only; pass compact prompt to SDXL.
